@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CriptNew — Invista e Lucre</title>
+  <meta name="description" content="Invista em pacotes de criptomoeda e receba retorno em 15 dias com a CriptNew." />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f7fa;
+      color: #333;
+    }
+    header {
+      background: #111;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    .logo-badge {
+      font-size: 1.5rem;
+      margin-right: 8px;
+    }
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+    .hero {
+      padding: 2rem;
+      text-align: center;
+      background: #0a192f;
+      color: white;
+    }
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      padding: 2rem;
+    }
+    .plan {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .plan h3 {
+      margin: 0 0 0.5rem;
+    }
+    .btn {
+      background: #0a192f;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 10px;
+    }
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+    /* Botão WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25d366;
+      color: #FFF;
+      border-radius: 50px;
+      text-align: center;
+      font-size: 30px;
+      box-shadow: 2px 2px 3px #999;
+      z-index: 100;
+    }
+    .whatsapp-icon {
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="logo-badge">💹</span>
+    <span class="logo-text">CriptNew</span>
+    <nav>
+      <a href="inicio.html">Início</a>
+      <a href="planos.html">Planos</a>
+      <a href="sobre.html">Sobre</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Invista com a CriptNew 🚀</h1>
+    <p>Coloque seu dinheiro para trabalhar. Pacote mínimo 5000 Kz e receba 7500 Kz em 15 dias.</p>
+    <a href="#planos" class="btn">Ver Planos</a>
+  </section>
+
+  <section class="plans" id="planos">
+    <div class="plan">
+      <h3>Pacote Inicial</h3>
+      <p>Investimento: <strong>5.000 Kz</strong></p>
+      <p>Retorno: <strong>7.500 Kz</strong></p>
+      <p>Prazo: 15 dias</p>
+      <a href="invistir.html" class="btn">Investir</a>
+    </div>
+    <div class="plan">
+      <h3>Pacote Avançado</h3>
+      <p>Investimento: <strong>10.000 Kz</strong></p>
+      <p>Retorno: <strong>15.000 Kz</strong></p>
+      <p>Prazo: 15 dias</p>
+      <a href="invistir.html" class="btn">Investir</a>
+    </div>
+    <div class="plan">
+      <h3>Pacote Premium</h3>
+      <p>Investimento: <strong>20.000 Kz</strong></p>
+      <p>Retorno: <strong>30.000 Kz</strong></p>
+      <p>Prazo: 15 dias</p>
+      <a href="invistir.html" class="btn">Investir</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>&copy; <span id="year"></span> CriptNew. O futuro do seu dinheiro.</span>
+  </footer>
+
+  <!-- Botão WhatsApp -->
+  <a href="https://wa.me/244945849367" class="whatsapp-float" target="_blank">
+    <i class="whatsapp-icon">💬</i>
+  </a>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CriptNew — Invista e Lucre</title>
+  <meta name="description" content="CriptNew — pacotes de investimento: comece com 5.000 Kz e receba retorno em 15 dias." />
+  <style>
+    /* ===== Base ===== */
+    :root{
+      --bg:#07080a;
+      --card:#0f1114;
+      --accent:#f1c40f; /* dourado */
+      --accent-2:#e67e22;
+      --muted:#bfc7d1;
+      --radius:14px;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; background: radial-gradient(800px 400px at 10% -10%, rgba(79,140,255,.04), transparent 30%), var(--bg); color:#fff; -webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+
+    /* ===== Header ===== */
+    header{position:sticky;top:0;background:linear-gradient(180deg, rgba(7,8,10,.9), rgba(7,8,10,.75));border-bottom:1px solid rgba(255,255,255,0.03);backdrop-filter: blur(6px); z-index:50}
+    .container{width:min(1100px,94%);margin:0 auto;padding:12px 0;display:flex;align-items:center;gap:12px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700}
+    .logo-badge{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#091022;font-weight:800}
+    nav{margin-left:auto;display:flex;gap:12px;align-items:center}
+    nav a{padding:8px 12px;border-radius:10px;font-weight:600;color:var(--muted)}
+    nav a:hover{background:var(--glass);color:#fff}
+
+    /* ===== Hero ===== */
+    .hero{padding:36px 0}
+    .hero-inner{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+    .hero-card{flex:1;min-width:280px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);padding:28px;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+    .hero h1{margin:0;font-size:clamp(22px,3vw,36px);line-height:1.05;color:var(--accent)}
+    .hero p{color:var(--muted);margin:12px 0 18px}
+    .cta{display:flex;gap:10px;flex-wrap:wrap}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#07101a;padding:12px 18px;border-radius:12px;font-weight:700;border:none;cursor:pointer}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:12px;color:var(--muted);cursor:pointer}
+
+    /* ===== About / How ===== */
+    .centered{max-width:900px;margin:28px auto;padding:0 18px}
+    .about, .how{background:var(--card);border-radius:var(--radius);padding:22px;margin-bottom:20px;border:1px solid rgba(255,255,255,0.03)}
+    .about h2, .how h2{color:var(--accent);margin:0 0 10px}
+    .about p{color:var(--muted);line-height:1.6;margin:8px 0}
+
+    .how-list{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .how-step{flex:1;min-width:220px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border-radius:12px;padding:14px;border:1px solid rgba(255,255,255,0.02)}
+    .how-step h4{margin:0 0 6px;color:var(--accent)}
+    .how-step p{margin:0;color:var(--muted);font-size:14px}
+
+    /* ===== Planos ===== */
+    .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+    .plan{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:center;transition:transform .25s,box-shadow .25s}
+    .plan:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.6)}
+    .plan h3{margin:0 0 8px;color:var(--accent)}
+    .plan p{margin:6px 0;color:var(--muted)}
+    .plan .price{font-weight:800;color:#fff;font-size:18px;margin-top:8px}
+    .plan .pill{display:inline-block;margin-top:10px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);color:var(--muted);font-weight:600;font-size:13px}
+
+    /* Botões investir - diferentes estilos por plano */
+    .btn-invest{display:inline-block;margin-top:14px;padding:10px 16px;border-radius:10px;font-weight:800;cursor:pointer;border:none}
+    .btn-invest.brone{background:linear-gradient(90deg,#4f8cff,#7c5cff);color:white}
+    .btn-invest.silver{background:linear-gradient(90deg,#10b981,#059669);color:white}
+    .btn-invest.gold{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#07101a}
+
+    .note{font-size:13px;color:var(--muted);margin-top:12px}
+
+    /* ===== Modal ===== */
+    .modal-backdrop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:120}
+    .modal-backdrop.open{display:flex}
+    .modal{width:min(520px,92%);background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .modal h3{margin:0 0 8px;color:var(--accent)}
+    .modal p{color:var(--muted)}
+    .modal .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+    .btn-cancel{background:transparent;color:var(--muted);padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+    .btn-confirm{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:8px 12px;border-radius:8px;border:none;font-weight:800;color:#07101a;cursor:pointer}
+
+    /* ===== Footer / WhatsApp float ===== */
+    footer{padding:28px 0;color:var(--muted);text-align:center;border-top:1px solid rgba(255,255,255,0.02);margin-top:28px}
+    .whatsapp-float{position:fixed;right:18px;bottom:18px;background:#25d366;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#05221a;font-size:26px;text-decoration:none;box-shadow:0 10px 30px rgba(37,211,102,0.16);z-index:110}
+    .year{color:var(--muted);font-size:13px;margin-top:8px}
+
+    /* ===== Responsivo ===== */
+    @media (max-width:880px){ .hero-inner{flex-direction:column-reverse} .container{padding:14px} .plans{margin:18px} .centered{padding:0 12px} }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="logo" aria-label="CriptNew">
+        <div class="logo-badge">💹</div>
+        <div>
+          <div style="font-size:15px">CriptNew</div>
+          <div style="font-size:11px;color:var(--muted)">O futuro do seu dinheiro</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#planos">Planos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#como">Como funciona</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main class="container hero">
+    <div class="hero-inner">
+      <div class="hero-card">
+        <h1>Invista com a CriptNew 🚀</h1>
+        <p>Pacote mínimo <strong>5.000 Kz</strong>. Retorno de <strong>7.500 Kz</strong> em <strong>15 dias</strong>. Simples, rápido e pensado para jovens investidores.</p>
+        <div class="cta">
+          <button class="btn-primary" onclick="document.querySelector('#planos').scrollIntoView({behavior:'smooth'})">Ver Planos</button>
+          <button class="btn-ghost" onclick="document.querySelector('#sobre').scrollIntoView({behavior:'smooth'})">Saber mais</button>
+        </div>
+        <div style="margin-top:12px" class="note">Transparência: cada investimento é acompanhado e recebimentos são registrados.</div>
+      </div>
+
+      <div style="flex:0 0 360px;min-width:260px">
+        <img src="https://images.unsplash.com/photo-1556931220-7f9d128b8bb3?q=80&w=900&auto=format&fit=crop" alt="Investimento" style="width:100%;border-radius:12px;border:1px solid rgba(255,255,255,0.03)"/>
+      </div>
+    </div>
+  </main>
+
+  <!-- About -->
+  <div class="centered">
+    <section class="about" id="sobre" aria-labelledby="sobre-title">
+      <h2 id="sobre-title">Sobre a CriptNew</h2>
+      <p>A <strong>CriptNew</strong> nasceu para ajudar jovens a começar no mundo dos investimentos de forma prática e segura. Oferecemos pacotes acessíveis com prazos curtos e uma estratégia voltada para maximizar retornos com gestão responsável.</p>
+      <p>Trabalhamos com plataformas de cripto reconhecidas e documentamos cada operação para manter a transparência com nossos investidores.</p>
+      <p><strong>Missão:</strong> permitir que qualquer pessoa comece a investir com pouco capital e alcance liberdade financeira ao longo do tempo.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="how" id="como" aria-labelledby="how-title">
+      <h2 id="how-title">Como funciona</h2>
+      <div class="how-list">
+        <div class="how-step">
+          <h4>1 — Escolha o pacote</h4>
+          <p>Selecione um dos pacotes abaixo e clique em "Investir".</p>
+        </div>
+        <div class="how-step">
+          <h4>2 — Envie o valor</h4>
+          <p>Nosso contacto vai orientar como enviar para a carteira (Binance / PapyPay / Unitel Money).</p>
+        </div>
+        <div class="how-step">
+          <h4>3 — Receba o retorno</h4>
+          <p>Após 15 dias, o capital mais lucro é liberado e você pode levantar em cash ou reinvestir.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Planos -->
+  <div class="container">
+    <section class="plans" id="planos" aria-labelledby="planos-title">
+      <h2 id="planos-title" style="grid-column:1/-1;text-align:center;color:var(--accent);margin-bottom:8px">Nossos Planos de Investimento</h2>
+
+      <article class="plan" data-plan="Pacote Inicial" data-amount="5000" data-return="7500">
+        <h3>💎 Pacote Inicial</h3>
+        <p class="price">Investimento: <strong>5.000 Kz</strong></p>
+        <p>Retorno: <strong>7.500 Kz</strong></p>
+        <p class="pill">Prazo: 15 dias</p>
+        <button class="btn-invest brone" data-planid="1">💰 Investir Agora</button>
+        <div class="note">Ideal para começar com pouco.</div>
+      </article>
+
+      <article class="plan" data-plan="Segundo Pacote" data-amount="7000" data-return="9500">
+        <h3>🚀 Segundo Pacote</h3>
+        <p class="price">Investimento: <strong>7.000 Kz</strong></p>
+        <p>Retorno: <strong>9.500 Kz</strong></p>
+        <p class="pill">Prazo: 15 dias</p>
+        <button class="btn-invest silver" data-planid="2">💰 Investir Agora</button>
+        <div class="note">Maior retorno para quem quer aumentar o capital.</div>
+      </article>
+
+      <article class="plan" data-plan="Terceiro Pacote" data-amount="9000" data-return="11500">
+        <h3>👑 Terceiro Pacote</h3>
+        <p class="price">Investimento: <strong>9.000 Kz</strong></p>
+        <p>Retorno: <strong>11.500 Kz</strong></p>
+        <p class="pill">Prazo: 15 dias</p>
+        <button class="btn-invest gold" data-planid="3">💰 Investir Agora</button>
+        <div class="note">Perfeito para quem já entende um pouco e quer mais ganho.</div>
+      </article>
+    </section>
+  </div>
+
+  <!-- Modal de confirmação -->
+  <div id="investModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal" role="document">
+      <h3 id="modalTitle">Confirmar investimento</h3>
+      <p id="modalBody">Você vai investir <strong id="modalAmount">X Kz</strong> no <strong id="modalPlan">Pacote</strong> e receber <strong id="modalReturn">Y Kz</strong> em 15 dias.</p>
+      <div class="actions">
+        <button class="btn-cancel" id="modalCancel">Cancelar</button>
+        <button class="btn-confirm" id="modalConfirm">Confirmar e abrir WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer / Contato -->
+  <footer id="contato">
+    <div style="max-width:900px;margin:0 auto;padding:18px;text-align:center">
+      <div style="font-weight:700;color:var(--accent);margin-bottom:6px">Fala connosco</div>
+      <div style="color:var(--muted);margin-bottom:12px">WhatsApp: <a href="https://wa.me/244945849367" style="color:var(--accent)">+244 945 849 367</a></div>
+      <div class="year">© <span id="year"></span> CriptNew · Todos os direitos reservados</div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flutuante -->
+  <a class="whatsapp-float" href="https://wa.me/244945849367" target="_blank" aria-label="WhatsApp">
+    💬
+  </a>
+
+  <script>
+    // ===== Helpers =====
+    const WA_NUMBER = "244945849367"; // sem o sinal +
+    const encode = s => encodeURIComponent(s);
+
+    // ===== Modal logic =====
+    const modal = document.getElementById('investModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalPlan = document.getElementById('modalPlan');
+    const modalAmount = document.getElementById('modalAmount');
+    const modalReturn = document.getElementById('modalReturn');
+    const modalCancel = document.getElementById('modalCancel');
+    const modalConfirm = document.getElementById('modalConfirm');
+
+    let selected = null;
+
+    // Attach click handlers to Invest buttons
+    document.querySelectorAll('.btn-invest').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{
+        const card = btn.closest('.plan');
+        const planName = card.dataset.plan || card.querySelector('h3').innerText;
+        const amount = card.dataset.amount || card.querySelector('.price strong')?.innerText || '0';
+        const ret = card.dataset.return || card.querySelector('p:nth-child(3) strong')?.innerText || '0';
+
+        // fill modal
+        modalPlan.textContent = planName;
+        modalAmount.textContent = (typeof amount === 'string' && !amount.includes('Kz')) ? amount + ' Kz' : amount;
+        modalReturn.textContent = (typeof ret === 'string' && !ret.includes('Kz')) ? ret + ' Kz' : ret;
+        selected = {planName, amount: amount.toString().replace(/[^\d]/g,''), ret: ret.toString().replace(/[^\d]/g,'')};
+
+        // show modal
+        modal.classList.add('open');
+        modal.style.display = 'flex';
+      });
+    });
+
+    // Close modal
+    modalCancel.addEventListener('click', ()=> {
+      modal.classList.remove('open');
+      modal.style.display = 'none';
+      selected = null;
+    });
+
+    // Confirm -> open WhatsApp with message
+    modalConfirm.addEventListener('click', ()=> {
+      if(!selected) return;
+      const text = `Quero investir no ${selected.planName} da CriptNew. Valor: ${selected.amount} Kz. Informe os passos para envio e confirmação.`;
+      const url = `https://wa.me/${WA_NUMBER}?text=${encode(text)}`;
+      // open in new tab
+      window.open(url, '_blank');
+      modal.classList.remove('open');
+      modal.style.display = 'none';
+      selected = null;
+    });
+
+    // close modal on ESC
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape'){ modal.classList.remove('open'); modal.style.display='none'; selected=null } });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Small UX: smooth scroll for nav links
+    document.querySelectorAll('nav a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth'});
+      });
+    });
+  </script>
+</body>
+</html>
